@@ -49,6 +49,12 @@ Status: exploratory reanalysis. Not externally validated. Source of record: AUDI
 - Re-search (web, this session): no time-matched independent RNA-seq found.
   - PMC6076258 (Sci Rep 2018, same group, Sprague-Dawley, 2 g/kg, 5 h and 10 h) is probably the same animals as GSE148828. Not independent. Its data accession is not in the retrieved text.
   - GSE5595 (PRJNA104361) and E-GEOD-5860: rat liver microarray, F344/N, APAP 150–2000 mg/kg at 3, 6 or 24 h. Different strain, platform and timepoints. Not time-matched; at most a partial 6 h check.
+- New GEO search (NCBI GDS, rat + acetaminophen + sequencing), files in de_results/new_datasets/:
+  - GSE122315: in vivo rat liver RNA-seq, male Sprague-Dawley, APAP 1000 mg/kg (corn oil) plus 4 other hepatotoxicants and vehicles. Dosing is 5 days repeated, not 5 h / 10 h. APAP n = 3 in SOFT. Raw counts downloaded (GSE122315_Raw_counts.txt.gz, 32,662 genes). Count file has 37 sample columns and 11 blank headers; SOFT lists 26 samples. Resolve before use. Usable only as a directional check at a different dosing regime.
+  - GSE144219 (Rx-TGx): rat liver RNA-seq, 743 samples, but only 3 acetaminophen samples. Not usable for a design check.
+  - GSE152128: rat primary hepatocytes in vitro (TempO-Seq), APAP among 14 chemicals. No in vivo liver. Not usable.
+  - GSE316853: NAC in DEN/2-AAF HCC model, no APAP. Not relevant.
+- Conclusion: still no time-matched (5 h / 10 h) independent APAP rat liver dataset. GSE122315 is the only new in vivo rat liver APAP RNA-seq; it differs in dosing regime.
 - Not done: LASSO or other predictive modelling, external validation, manuscript.
 
 ## 8. What would change these conclusions
