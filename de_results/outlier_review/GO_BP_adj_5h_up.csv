@@ -1,0 +1,2 @@
+"ID","Description","GeneRatio","BgRatio","RichFactor","FoldEnrichment","oddsRatio","zScore","pvalue","p.adjust","qvalue","geneID","Count","SetSize","DESize","UniverseSize"
+"GO:0034728","nucleosome organization","12/676","36/9669",0.333333333333333,4.76775147928994,6.75376506024096,6.20929211162873,3.24972199902713e-06,0.0128818980041435,0.0128818980041435,"Nap1l3/Nap1l1/H3f3b/Lin54/Supt16h/Smarca5/Macroh2a2/Baz1a/Hmgb2l1/Atad2/Shprh/Nap1l4",12,36,676,9669

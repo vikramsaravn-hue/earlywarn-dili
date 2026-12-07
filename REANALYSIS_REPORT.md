@@ -1,0 +1,54 @@
+# EarlyWarn-DILI: reanalysis of GSE148828 (rat liver and kidney, acetaminophen, 5 h and 10 h)
+
+Status: exploratory reanalysis. Not externally validated. Source of record: AUDIT_REPORT_Notebook6A.md (sections §1–§10z-final). Confidence labels follow FINDINGS_SUMMARY.md.
+
+## 1. Data and reference
+
+- Dataset: GEO GSE148828, SRA SRP256901. Rat liver and kidney RNA-seq, single oral dose of acetaminophen (APAP) vs vehicle, 5 h and 10 h. Source paper: Pannala et al., Toxicol Appl Pharmacol 2019, PMID 30974156 (PMC6599641).
+- Reads: 51 nt single-end (checked from raw reads). The source paper's "75 bp" is not supported by the data.
+- Quantification: kallisto 0.42.4 against Ensembl release 79, Rnor_5.0 cDNA. This reproduces GEO est_counts exactly (pilot Pearson r = 1.00000). Ensembl release 80 (79.8% ID match) and release 92 (79.7% ID match, the source paper's stated Rnor6.0 reference) do not reproduce the GEO counts. Confidence: high.
+- Gene mapping: 0 unmapped transcripts in the release-79 tx2gene. Count conservation holds.
+
+## 2. Quality
+
+- Kidney RNA contamination in 7 liver samples (5 APAP, 2 vehicle), graded signal from a kidney-minus-liver marker score (§10c). Cause not proven. Confidence: high for the marker panel.
+- Primary model: DESeq2 on all 32 samples, design ~ kidney_log2_mean + group (§10e). Kidney-excluded sensitivity model (§10d). Confidence: high that the primary model is the appropriate analysis here.
+
+## 3. Gene-level results (10 h, primary model)
+
+- 3,127 genes at padj < 0.05 (1,674 up, 1,453 down). Known APAP markers move in the expected direction (Hmox1, Srxn1, Mt2A, Cdkn1a). Confidence: high.
+- Agreement with the source paper's own DEG table (Supplement 5, Sleuth, FDR < 0.1): r = 0.857 on log2FC over 9,870 genes; all 1,978 shared significant genes agree in sign (§10s). Same raw data, different method. Not independent. Confidence: high.
+
+## 4. Pathway results
+
+- Sterol and steroid biosynthesis down at 10 h (Fdft1, Hmgcs1, Dhcr7, Idi1, Sqle). Survives kidney exclusion and ribosome-gene removal. Present in the source paper's data and partly described there as "lipid metabolism". Not novel. Confidence: moderate-high.
+- Ribosome biogenesis and rRNA processing up at 10 h. Survives ribosome-gene removal as a translation signal (§10g, §10o). Present in the source paper's data; not in its text. Confidence: moderate.
+- 5 h: sterol and lipid suppression only; no significant GO up-terms. Confidence: moderate.
+- Gclc/Gclm: 5 h down and 10 h up in every model (unadjusted, kidney-excluded, primary) and in Supplement 5 (§10x). Kidney adjustment does not cause the pattern. Mouse literature reports Nrf2-driven induction at 24–48 h; the 5 h sign does not match. Direction is consistent in this dataset; biological meaning is not interpretable. Confidence: high for consistency, low for interpretation.
+
+## 5. Independent check (partial)
+
+- GSE205202: rat liver microarray, APAP 1,000 mg/kg vs vehicle, n = 5 per group, 9 h (nearest to our 10 h). This is a different study, dose, timepoint and platform (§10w).
+  - Global agreement with the 10 h primary model: r = 0.41 on 9,285 shared genes; 64% sign agreement.
+  - Sterol genes down: Fdft1 −2.12, Dhcr7 −1.66, Hmgcs1 −0.93, Mvd −0.48 replicate in direction. Idi1 (+0.99) and Sqle (+0.93) do not.
+  - Ribosome genes up: Nop56 +2.47, Gnl3 +1.80, Npm1 +1.07 replicate in direction.
+  - Direction only. Not a time-matched replication. Confidence: moderate.
+
+## 6. Source paper supplements 6–8 (metabolite level only)
+
+- Supplement 6 (Table S5): measured blood metabolomics. Use fold-change columns Q (Drug 5 h / Vehicle 5 h) and R (Drug 10 h / Vehicle 10 h), verified against the mean-value columns for 569 of 569 metabolites. The p/q contrast labels are unresolved; do not cite them by timepoint.
+- Supplement 7 (Table S6): measured plasma and urine log2FC with model predictions, FDR < 0.1. Plasma inosine −2.74 and AMP −1.64 at 5 h. Plasma cholesterol +0.28 (5 h) and +1.07 (10 h). GSSG −1.15 is plasma 10 h.
+- Supplement 8 (Table S7): model-predicted TIMBR production scores only. Liver GSH and GSSG predicted down at 5 h and 10 h; liver cholesterol predicted down at 10 h.
+- These do not validate the ribosome or rRNA findings. The predicted GSH/GSSG and cholesterol decreases match the Gclc/Gclm and sterol signals in direction only. Model-derived, not confirmation.
+
+## 7. Unresolved or unsupported
+
+- WGCNA modules: not reliable. Scale-free fit R² max 0.78; bootstrap module ARI median 0.36 (§10t, §10u). Exploratory only.
+- No time-matched (5 h / 10 h) independent rat liver RNA-seq dataset found (§10v). The 2018 Sci Rep paper (PMC6076258) has no data accession in its full text.
+- Novelty: the ribosome/rRNA-up and sterol-down signals are in the source paper's own data (Supplement 5) but not in its text. Claim only as a reanalysis finding, not a new discovery.
+- Not done: LASSO or other predictive modelling, external validation, manuscript.
+
+## 8. What would change these conclusions
+
+- A time-matched (5 h and 10 h) independent rat liver APAP RNA-seq dataset with raw reads or count tables. This is the single item that would move the ribosome and sterol findings from moderate to supported.
+- Rat-specific measurement of Gclc/Gclm or glutathione at 5 h to resolve the Nrf2 mismatch.
