@@ -46,6 +46,9 @@ Status: exploratory reanalysis. Not externally validated. Source of record: AUDI
 - WGCNA modules: not reliable. Scale-free fit R² max 0.78; bootstrap module ARI median 0.36 (§10t, §10u). Exploratory only.
 - No time-matched (5 h / 10 h) independent rat liver RNA-seq dataset found (§10v). The 2018 Sci Rep paper (PMC6076258) has no data accession in its full text.
 - Novelty: the ribosome/rRNA-up and sterol-down signals are in the source paper's own data (Supplement 5) but not in its text. Claim only as a reanalysis finding, not a new discovery.
+- Re-search (web, this session): no time-matched independent RNA-seq found.
+  - PMC6076258 (Sci Rep 2018, same group, Sprague-Dawley, 2 g/kg, 5 h and 10 h) is probably the same animals as GSE148828. Not independent. Its data accession is not in the retrieved text.
+  - GSE5595 (PRJNA104361) and E-GEOD-5860: rat liver microarray, F344/N, APAP 150–2000 mg/kg at 3, 6 or 24 h. Different strain, platform and timepoints. Not time-matched; at most a partial 6 h check.
 - Not done: LASSO or other predictive modelling, external validation, manuscript.
 
 ## 8. What would change these conclusions
