@@ -55,6 +55,12 @@ Status: exploratory reanalysis. Not externally validated. Source of record: AUDI
   - GSE152128: rat primary hepatocytes in vitro (TempO-Seq), APAP among 14 chemicals. No in vivo liver. Not usable.
   - GSE316853: NAC in DEN/2-AAF HCC model, no APAP. Not relevant.
 - Conclusion: still no time-matched (5 h / 10 h) independent APAP rat liver dataset. GSE122315 is the only new in vivo rat liver APAP RNA-seq; it differs in dosing regime.
+- GSE122315 directional check (de_results/new_datasets/run_gse122315_de.R; DESeq2, APAP n = 3 vs corn oil n = 3, 12,747 genes, 456 at padj < 0.05, 261 up / 195 down):
+  - vs our 10 h primary: shared genes 11,179, r(log2FC) = 0.214; 169 genes significant in both; sign agreement 76%.
+  - vs our 5 h primary: shared genes 11,215, r = 0.000; 94 genes significant in both; sign agreement 29% (mostly opposite; small n, do not interpret).
+  - Sterol genes (GSE122315 log2FC): Hmgcs1 −1.36 (padj 1.6e-12), Cyp51 −0.83 (5e-5), Sqle −1.16 (0.004) down; Fdft1 −0.36, Idi1 −0.60 down but not significant; Dhcr7 +0.57 not significant.
+  - Ribosome genes: Rpl3 +0.49 (padj 0.009) up; Nop56 +0.49, Npm1 +0.42 up but not significant; Gnl3 +0.11 flat.
+  - Caveats: 5-day repeated dosing, not 5 h / 10 h; n = 3 per group; different strain/batch. Partial directional support for the 10 h sterol-down signal (3 of 3 significant markers down). Ribosome support weak. Confidence: low to moderate.
 - Not done: LASSO or other predictive modelling, external validation, manuscript.
 
 ## 8. What would change these conclusions
