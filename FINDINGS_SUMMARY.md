@@ -28,6 +28,8 @@ Status: exploratory reanalysis. Not validated externally. Full evidence in `AUDI
 - Gclc/Gclm direction: 5 h negative and 10 h positive in every model (unadjusted, kidney-excluded, primary) and in the source paper's Supplement 5 table (§10x). Kidney adjustment does not cause it. Mouse literature shows Nrf2 induction at 24–48 h; the 5 h sign does not match. Direction is consistent in this dataset; biological meaning not interpretable. Confidence: high for consistency, low for interpretation.
 
 ## Open
-- No time-matched (5 h / 10 h) independent rat liver RNA-seq found. GSE205202 (9 h, microarray) is the closest partial check. The 2018 Sci Rep paper (PMC6076258) has no data accession in its full text.
+- No time-matched (5 h / 10 h) independent rat liver RNA-seq found (re-searched; see REANALYSIS_REPORT.md).
+- GSE122315 (in vivo rat liver RNA-seq, APAP 1000 mg/kg, n = 3 vs n = 3 vehicle, 5-day repeated dosing): vs our 10 h primary, r = 0.214 on shared genes, 76% sign agreement on 169 shared significant genes. Sterol-down markers Hmgcs1, Cyp51, Sqle significant in same direction. Ribosome support weak. Different dosing regime; directional only. Confidence: low to moderate.
+- GSE205202 (9 h, microarray) is the closest timepoint check. The 2018 Sci Rep paper (PMC6076258) has no data accession in its full text.
 - Source paper's supplements 6–8 reviewed (§10y, §10z, §10z-fix, §10z-final). Metabolite-level only; no transcript DE. Supp 6: measured blood metabolomics; use fold-change columns Q (5 h) and R (10 h) only, p-value contrasts unresolved. Supp 7: measured plasma/urine log2FC with model predictions; GSSG −1.15 is plasma 10 h. Supp 8: model-predicted only. Consistent in direction with our GSH/cholesterol-related signals, but not independent confirmation.
 - Gene-level novelty of the ribosome signal still needs a time-matched independent APAP rat liver dataset. Novelty framing: reanalysis finding, not a new discovery.
