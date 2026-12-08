@@ -82,6 +82,11 @@ Status: exploratory reanalysis. Not externally validated. Source of record: AUDI
   - 10 h down (497): 0 GO BP, 0 KEGG.
   - Caveat: about 23% of genes do not map ENSEMBL to ENTREZID (bitr), so KEGG universe is smaller.
   - Interpretation: 5 h kidney down signal is immune/chemotaxis; 10 h up signal is hypoxia/steroid/sodium transport and epidermal-like keratinization. No sterol or ribosome enrichment in kidney, consistent with earlier marker check. Confidence: moderate for the 10 h up terms; low for keratinization (possible contamination or skin-like tissue artifact, not checked).
+- Skin-contamination check for the 10 h kidney cornified-envelope result (skin_check.R; mean log2(TPM+1) by group):
+  - Krt10 (main epidermal marker): 1.9 APAP vs 2.1 vehicle at 10 h (absolute level ~3 TPM, no increase). Krt1: 0.26 vs 0.21.
+  - Krt5 0.26 → 1.22 and Krt14 0.54 → 1.10 at 10 h APAP (rise, but absolute TPM ~1–2).
+  - Ivl, Krt25, Krt71 ~0. Lor and Flg not detected.
+  - Interpretation: no meaningful epidermal contamination (no Krt10/Lor/Flg signal). The cornified-envelope term is driven by low-expressed keratin genes (Krt5/Krt14) rising from very low levels. Treat as low-confidence and likely not a biological finding; do not report it.
 - Not done: LASSO or other predictive modelling, external validation, manuscript.
 
 ## 8. What would change these conclusions
