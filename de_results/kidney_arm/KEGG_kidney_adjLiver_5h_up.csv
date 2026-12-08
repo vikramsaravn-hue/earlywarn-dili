@@ -1,0 +1,2 @@
+"category","subcategory","ID","Description","GeneRatio","BgRatio","RichFactor","FoldEnrichment","oddsRatio","zScore","pvalue","p.adjust","qvalue","geneID","Count","SetSize","DESize","UniverseSize"
+"Environmental Information Processing","Signal transduction","rno04066","HIF-1 signaling pathway","12/203","79/5522",0.151898734177215,4.13194487747085,4.92490427443932,5.47709641080607,2.57470084951685e-05,0.00759536750607471,0.00702674710959794,"114851/24499/315963/24778/116465/296269/361696/29452/24600/299618/24617/24329",12,79,203,5522

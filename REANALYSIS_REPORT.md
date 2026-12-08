@@ -75,6 +75,13 @@ Status: exploratory reanalysis. Not externally validated. Source of record: AUDI
   - Not stable at 5 h: Hmox1 +0.64 (unadj, p 0.14) to +1.58 (adj, p 0.052). Havcr1 −0.99 to −1.33 (p 0.06). Borderline; do not claim.
   - Mt2A 5 h +1.05 (p 1e-4) stable.
   - Confidence: high that 5 h Fkbp5/Cdkn1a/Gstm1 and 10 h Lcn2/Spp1 changes are not driven by liver contamination or the outlier. Low for 5 h Hmox1 and Havcr1.
+- Kidney enrichment (adjusted model ~ liver_score + group; universe = tested genes; GO BP enrichGO, KEGG enrichKEGG rno; padj < 0.05 input, p < 0.05 / q < 0.2 output; de_results/kidney_arm/):
+  - 5 h up (450 genes): 0 GO BP terms; KEGG HIF-1 signaling (12/203, q 0.008).
+  - 5 h down (383): GO BP chemotaxis, leukocyte migration, negative regulation of cell motility, response to IFN-beta (q 0.023; 18 terms). KEGG Rap1 signaling (q 0.037).
+  - 10 h up (480): GO BP response to alcohol, oxygen levels, hypoxia, steroid hormone, sodium ion transport (q 3e-4; 82 terms). KEGG cornified envelope formation (q 5e-5), aldosterone-regulated sodium reabsorption (q 0.02).
+  - 10 h down (497): 0 GO BP, 0 KEGG.
+  - Caveat: about 23% of genes do not map ENSEMBL to ENTREZID (bitr), so KEGG universe is smaller.
+  - Interpretation: 5 h kidney down signal is immune/chemotaxis; 10 h up signal is hypoxia/steroid/sodium transport and epidermal-like keratinization. No sterol or ribosome enrichment in kidney, consistent with earlier marker check. Confidence: moderate for the 10 h up terms; low for keratinization (possible contamination or skin-like tissue artifact, not checked).
 - Not done: LASSO or other predictive modelling, external validation, manuscript.
 
 ## 8. What would change these conclusions

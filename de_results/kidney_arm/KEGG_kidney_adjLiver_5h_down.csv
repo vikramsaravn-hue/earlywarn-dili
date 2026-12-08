@@ -1,0 +1,2 @@
+"category","subcategory","ID","Description","GeneRatio","BgRatio","RichFactor","FoldEnrichment","oddsRatio","zScore","pvalue","p.adjust","qvalue","geneID","Count","SetSize","DESize","UniverseSize"
+"Environmental Information Processing","Signal transduction","rno04015","Rap1 signaling pathway","13/142","155/5522",0.0838709677419355,3.26151749204907,3.71732721912873,4.63940098736104,0.000154487092420033,0.0369224150883878,0.0296533426449503,"89805/295378/313874/79429/286975/309684/25248/66018/366957/25266/308995/689314/114111",13,155,142,5522
