@@ -68,6 +68,13 @@ Status: exploratory reanalysis. Not externally validated. Source of record: AUDI
   - Sterol and ribosome markers in kidney: no consistent change (Hmgcs1 −0.40 at 5 h p 0.10; Rpl3, Nop56 flat at 10 h).
   - Quality: DESeq2 flagged 104 rows with large Cook's distance at 5 h run (warnOutliers); not yet investigated. Liver-marker contamination in kidney samples checked (liver_contam_kidney.R): liver score ~2.4–3.0 vs kidney ~9.2 in all groups; 5 h APAP has one high-liver sample (SD 2.09 vs 1.01 vehicle). Kidney DE has no covariate correction yet.
   - Confidence: moderate for direction of the 10 h injury/stress signature (Lcn2, Hmox1, Spp1). Low for the 5 h top hits until Cook's outliers and contamination are handled. Kidney is not the liver finding; do not merge the two.
+- Kidney QC and adjusted models (de_results/kidney_arm/; qc_kidney.R, run_kidney_adj.R):
+  - Cook's outlier at 5 h: GSM4483605 (APAP, MS68): 62 genes over threshold; highest liver score (6.86; kidney samples 1.4–2.5 typical). Only sample driving the warning.
+  - Model ~ liver_score + group (n = 16 each timepoint except 5 h excl. outlier n = 15): 5 h 833 DE (450 up, 383 down); 5 h excl. outlier 1,147 DE; 10 h 977 DE (480 up, 497 down).
+  - Stable with liver covariate: Fkbp5 +2.48 (5 h), Cdkn1a +2.49 (5 h) / +1.06 (10 h), Gstm1 +1.92 / +1.30, Lcn2 +1.03 (10 h p 6e-8), Spp1 +0.60 (10 h p 9e-5).
+  - Not stable at 5 h: Hmox1 +0.64 (unadj, p 0.14) to +1.58 (adj, p 0.052). Havcr1 −0.99 to −1.33 (p 0.06). Borderline; do not claim.
+  - Mt2A 5 h +1.05 (p 1e-4) stable.
+  - Confidence: high that 5 h Fkbp5/Cdkn1a/Gstm1 and 10 h Lcn2/Spp1 changes are not driven by liver contamination or the outlier. Low for 5 h Hmox1 and Havcr1.
 - Not done: LASSO or other predictive modelling, external validation, manuscript.
 
 ## 8. What would change these conclusions
