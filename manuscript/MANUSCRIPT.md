@@ -4,7 +4,7 @@
 
 ## Abstract
 
-We reanalysed a public rat RNA-seq dataset (GEO GSE148828) of liver and kidney from Sprague-Dawley rats given a single oral dose of acetaminophen (APAP) or vehicle, sampled at 5 h and 10 h. Transcripts were quantified with kallisto against Ensembl release 79 (Rnor_5.0), which reproduces the GEO-deposited estimated counts exactly. Differential expression used DESeq2 with a covariate for kidney RNA contamination in liver samples, which was present in 7 of 32 liver samples. At 10 h, 3,127 liver genes changed at adjusted p < 0.05 (1,674 up, 1,453 down). Up-regulated genes were enriched for ribosome biogenesis and rRNA processing; down-regulated genes for sterol and steroid biosynthesis. Both signals were robust to removal of contaminated samples and of ribosomal genes. The primary liver log2 fold changes correlated with the source paper's own supplementary table (r = 0.856), and the direction of the sterol and ribosome signals was partly reproduced in an independent rat liver microarray dataset (GSE205202, 9 h). These are reanalysis findings: the signals are present in the source paper's supplementary data but are not described in its text. Two observations remain unexplained: a 5 h decrease of Gclc and Gclm, opposite in sign to mouse Nrf2-driven timing, and the absence of a time-matched independent RNA-seq dataset for validation. Kidney analysis shows a 10 h injury-stress signature (Lcn2, Hmox1, Spp1) that is stable after liver-contamination adjustment.
+We reanalysed a public rat RNA-seq dataset (GEO GSE148828) of liver and kidney from Sprague-Dawley rats given a single oral dose of acetaminophen (APAP) or vehicle, sampled at 5 h and 10 h. Transcripts were quantified with kallisto against Ensembl release 79 (Rnor_5.0), which reproduces the GEO-deposited estimated counts exactly. Differential expression used DESeq2 with a covariate for kidney RNA contamination in liver samples, which was present in 7 of 32 liver samples. At 10 h, 3,127 liver genes changed at adjusted p < 0.05 (1,674 up, 1,453 down). Up-regulated genes were enriched for ribosome biogenesis and rRNA processing; down-regulated genes for sterol and steroid biosynthesis. The sterol signal was robust to removal of contaminated samples and of ribosomal genes. The ribosome-biogenesis enrichment was not: after removal of ribosomal and biogenesis genes, only a weaker translation and protein-biosynthesis term remained. The primary liver log2 fold changes correlated with the source paper's own supplementary table (r = 0.856), and the direction of the sterol and ribosome signals was partly reproduced in an independent rat liver microarray dataset (GSE205202, 9 h). These are reanalysis findings: the signals are present in the source paper's supplementary data but are not described in its text. Two observations remain unexplained: a 5 h decrease of Gclc and Gclm, opposite in sign to mouse Nrf2-driven timing, and the absence of a time-matched independent RNA-seq dataset for validation. Kidney analysis shows a 10 h injury-stress signature (Lcn2, Hmox1, Spp1) that is stable after liver-contamination adjustment.
 
 ## 1. Introduction
 
@@ -80,7 +80,7 @@ Known APAP-responsive genes move as expected: Hmox1 (log2FC +4.5 at 10 h), Srxn1
 
 ### 3.4 Pathway results, liver
 
-- **10 h up:** ribonucleoprotein complex biogenesis, rRNA processing (GO:0022613, 125 of 1,282 genes, adjusted p 2e-22). The signal persists after removal of ribosomal genes, indicating a translation-related component beyond the ribosomal protein genes themselves.
+- **10 h up:** ribonucleoprotein complex biogenesis, rRNA processing (GO:0022613, 125 of 1,282 genes, adjusted p 2e-22). This term is driven by ribosomal and biogenesis genes: after their removal it is no longer among the top terms. A weaker translation and protein-biosynthesis term (71–76 genes, p about 4–9 × 10⁻⁵) remains.
 - **10 h down:** sterol and steroid biosynthesis (Fdft1, Hmgcs1, Dhcr7, Idi1, Sqle). Survives kidney exclusion and ribosome-gene removal.
 - **5 h:** sterol and lipid suppression; no significant GO up-terms.
 
@@ -100,7 +100,7 @@ Against GSE205202 at 9 h (microarray, different dose and platform): r = 0.41 acr
 
 ### 3.7 Gclc and Gclm
 
-Gclc and Gclm (glutathione synthesis) are down at 5 h and up at 10 h in every model (unadjusted, kidney-excluded, primary) and in Supplement 5. The 5 h sign is opposite to mouse Nrf2 data, which report induction at 24–48 h. The pattern is consistent in this dataset but is not interpretable without rat-specific measurement.
+Gclc and Gclm (glutathione synthesis) are lower at 5 h in the unadjusted and primary models (Gclc padj 0.011 and 0.011; Gclm padj 0.002 and 0.007). At 10 h, Gclc is higher in the primary model (padj 0.008); Gclm is higher in direction but not significant (padj 0.14). The sign pattern is reported as consistent with the source paper's Supplement 5 table (§10x). The 5 h sign is opposite to mouse Nrf2 data, which report induction at 24–48 h. The pattern is consistent in this dataset but is not interpretable without rat-specific measurement.
 
 ![Figure 5. Gclc and Gclm log2FC across models.](figures/fig5_gclc_gclm_models.png)
 
@@ -128,7 +128,7 @@ Kidney samples (n = 8 APAP and 8 vehicle per timepoint) were analysed with a per
 
 ## 4. Discussion
 
-Three findings are supported by the data but are not described in the source paper's text: 10 h up-regulation of ribosome biogenesis and rRNA processing, 10 h down-regulation of sterol and steroid biosynthesis, and the 10 h kidney injury-stress signature. Each survives the main sensitivity analyses within this dataset. The liver sterol and ribosome directions are partly reproduced in an independent rat liver microarray (9 h), and the sterol direction in a repeated-dose study (GSE122315). These replications are directional and at different times, doses or platforms, so they support direction, not magnitude or time-course.
+Three findings are supported by the data but are not described in the source paper's text: 10 h up-regulation of ribosome biogenesis and rRNA processing, 10 h down-regulation of sterol and steroid biosynthesis, and the 10 h kidney injury-stress signature. The sterol signal survives the main sensitivity analyses within this dataset. The ribosome-biogenesis enrichment does not survive removal of ribosomal genes; only a weaker translation term remains, so it is a candidate, not a robust finding. The liver sterol and ribosome directions are partly reproduced in an independent rat liver microarray (9 h), and the sterol direction in a repeated-dose study (GSE122315). These replications are directional and at different times, doses or platforms, so they support direction, not magnitude or time-course.
 
 The 5 h Gclc/Gclm decrease is the main unexplained result. It is consistent across models but opposite in sign to mouse Nrf2 timing, and it is not resolved here. Future work should measure glutathione and its synthesis genes in rat liver at 5 h.
 
