@@ -61,6 +61,13 @@ Status: exploratory reanalysis. Not externally validated. Source of record: AUDI
   - Sterol genes (GSE122315 log2FC): Hmgcs1 −1.36 (padj 1.6e-12), Cyp51 −0.83 (5e-5), Sqle −1.16 (0.004) down; Fdft1 −0.36, Idi1 −0.60 down but not significant; Dhcr7 +0.57 not significant.
   - Ribosome genes: Rpl3 +0.49 (padj 0.009) up; Nop56 +0.49, Npm1 +0.42 up but not significant; Gnl3 +0.11 flat.
   - Caveats: 5-day repeated dosing, not 5 h / 10 h; n = 3 per group; different strain/batch. Partial directional support for the 10 h sterol-down signal (3 of 3 significant markers down). Ribosome support weak. Confidence: low to moderate.
+- Kidney arm (GSE148828, 32 kidney samples; de_results/kidney_arm/): DESeq2 ~ group per timepoint, n = 8 APAP vs 8 vehicle each; kallisto abundances from GEO; same tx2gene (r79).
+  - 5 h: 15,665 genes tested; 923 at padj < 0.05 (501 up, 422 down). Top: Fkbp5 +2.45, Tbc1d1 +0.77, Gstm1 +1.91, Cdkn1a +2.45 (padj 7e-10). Mt2A +1.02 (p 1e-4).
+  - 10 h: 15,776 genes; 936 at padj < 0.05 (446 up, 490 down). Top: Mthfr −0.96, Tinagl1 +1.17, Cyp8b1 −2.30, Gstm2 +1.25. Injury/stress markers at 10 h: Lcn2 +1.01 (padj 1e-7), Hmox1 +0.92 (4e-7), Spp1 +0.56 (0.001), Cdkn1a +1.06.
+  - Havcr1 (KIM-1) not changed at either time (5 h −0.99 p 0.24; 10 h −0.24 p 0.88).
+  - Sterol and ribosome markers in kidney: no consistent change (Hmgcs1 −0.40 at 5 h p 0.10; Rpl3, Nop56 flat at 10 h).
+  - Quality: DESeq2 flagged 104 rows with large Cook's distance at 5 h run (warnOutliers); not yet investigated. Liver-marker contamination in kidney samples checked (liver_contam_kidney.R): liver score ~2.4–3.0 vs kidney ~9.2 in all groups; 5 h APAP has one high-liver sample (SD 2.09 vs 1.01 vehicle). Kidney DE has no covariate correction yet.
+  - Confidence: moderate for direction of the 10 h injury/stress signature (Lcn2, Hmox1, Spp1). Low for the 5 h top hits until Cook's outliers and contamination are handled. Kidney is not the liver finding; do not merge the two.
 - Not done: LASSO or other predictive modelling, external validation, manuscript.
 
 ## 8. What would change these conclusions
